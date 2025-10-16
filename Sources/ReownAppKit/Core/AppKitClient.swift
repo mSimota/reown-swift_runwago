@@ -86,6 +86,15 @@ public class AppKitClient {
 
     internal let SIWEAuthenticationPublisherSubject = PassthroughSubject<Result<(message: String, signature: String), SIWEAuthenticationError>, Never>()
 
+    /// Publisher that sends modal dismissal events
+    ///
+    /// Event is emitted whenever the connect wallet modal is dismissed, regardless of whether a connection was established
+    public var modalDismissPublisher: AnyPublisher<Bool, Never> {
+        return modalDismissSubject.eraseToAnyPublisher()
+    }
+
+    internal let modalDismissSubject = PassthroughSubject<Bool, Never>()
+
     // MARK: - Private Properties
 
     private let signClient: SignClient

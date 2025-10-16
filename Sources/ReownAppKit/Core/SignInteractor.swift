@@ -12,6 +12,7 @@ class SignInteractor: ObservableObject {
     lazy var sessionDeletePublisher: AnyPublisher<(String, Reason), Never> = AppKit.instance.sessionDeletePublisher
     lazy var sessionEventPublisher: AnyPublisher<(event: Session.Event, sessionTopic: String, chainId: Blockchain?), Never> = AppKit.instance.sessionEventPublisher
     lazy var authResponsePublisher: AnyPublisher<(id: RPCID, result: Result<(Session?, [Cacao]), AuthError>), Never> = AppKit.instance.authResponsePublisher
+    lazy var modalDismissPublisher: AnyPublisher<Bool, Never> = AppKit.instance.modalDismissPublisher
 
 
     init(store: Store = .shared) {

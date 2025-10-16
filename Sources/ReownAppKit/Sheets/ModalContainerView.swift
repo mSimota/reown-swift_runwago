@@ -86,10 +86,13 @@ struct ModalContainerView: View {
     }
     
     private func dismiss() {
-        
+
         let connected = store.account != nil
         analyticsService.track(.MODAL_CLOSE(connected: connected))
-        
+
+        // Publish dismissal event
+        AppKit.instance.modalDismissSubject.send(connected)
+
         // Small delay so the sliding transition can happen before cross disolve starts
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
             self.presentationMode.wrappedValue.dismiss()
